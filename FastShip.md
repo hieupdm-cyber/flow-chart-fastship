@@ -1,5 +1,32 @@
 # Tài liệu Giải thuật FastShip
 
+## 1. Phân tích bài toán & Nghiệp vụ (Bước 1)
+
+### a. Dữ liệu Đầu vào (Input)
+* `D` (Số thực): Khoảng cách vận chuyển (đơn vị: km, `D > 0`).
+* `W` (Số thực): Khối lượng gói hàng (đơn vị: kg, `W > 0`).
+* `VIP` (Boolean): Trạng thái thành viên VIP của khách hàng (`True` hoặc `False`).
+
+### b. Dữ liệu Đầu ra (Output)
+* Thông báo `"No delivery"` nếu vượt quá phạm vi giao hàng.
+* `DC` (Số nguyên): Phí vận chuyển theo khoảng cách (VNĐ).
+* `WC` (Số nguyên): Phí phụ thu theo khối lượng (VNĐ).
+* `Pdis` (Số thực): Tổng cước phí cuối cùng sau khi áp dụng ưu đãi (VNĐ).
+
+### c. Các trường hợp nghiệp vụ (Business Rules)
+1. **Phí khoảng cách (`DC`):**
+   * `D < 5 km`: 15,000đ.
+   * `5 km <= D <= 20 km`: 30,000đ.
+   * `D > 20 km`: Từ chối giao hàng (`"No delivery"`), kết thúc thuật toán.
+2. **Phí khối lượng (`WC`):**
+   * `W < 2 kg`: 0đ (Miễn phụ thu).
+   * `2 kg <= W <= 10 kg`: 10,000đ.
+   * `W > 10 kg`: 50,000đ.
+3. **Chính sách ưu đãi VIP (`Pdis`, với tổng phí gốc `P = DC + WC`):**
+   * Khách hàng thường (`VIP = False`): Không giảm giá (`Pdis = P`).
+   * Khách hàng VIP (`VIP = True`) có đơn gần và nhẹ (`D < 5` và `W < 2`): Miễn phí hoàn toàn (`Pdis = 0`).
+   * Khách hàng VIP (`VIP = True`) các trường hợp còn lại: Giảm 20% tổng hóa đơn (`Pdis = P * 0.8`).
+
 ## 2. Mã giả (Pseudocode)
 
 ```text
