@@ -1,9 +1,5 @@
 # Tài liệu Giải thuật FastShip
 
-## 1. Lưu đồ (Flowchart)
-https://github.com/hieupdm-cyber/flow-chart-fastship/blob/main/FastShip.drawio.png
----
-
 ## 2. Mã giả (Pseudocode)
 
 ```text
