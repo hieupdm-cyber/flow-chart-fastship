@@ -1,4 +1,5 @@
 # Tài liệu Giải thuật FastShip
+![FastShip Flowchart](./FastShip.drawio.png)
 
 ## 1. Phân tích bài toán & Nghiệp vụ (Bước 1)
 
